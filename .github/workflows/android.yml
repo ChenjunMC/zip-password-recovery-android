@@ -1,0 +1,40 @@
+name: Android CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate test samples
+        run: |
+          pip install pyzipper
+          python core/src/test/samples/make_samples.py
+
+      - name: Run core unit tests
+        run: ./gradlew :core:test
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zip-recover-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZipRecover" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#4F6BFB</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DCE1FF</item>
+        <item name="colorOnPrimaryContainer">#001159</item>
+        <item name="colorSecondary">#5A5D72</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+    </style>
+</resources>

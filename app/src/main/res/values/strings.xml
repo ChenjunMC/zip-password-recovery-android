@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">压缩包密码恢复</string>
+
+    <string name="pick_zip">选择 ZIP 文件</string>
+    <string name="no_file">未选择文件</string>
+    <string name="mode_dict">字典攻击</string>
+    <string name="mode_brute">暴力破解</string>
+
+    <string name="dict_builtin">使用内置常用密码字典</string>
+    <string name="dict_pick">选择本地字典文件</string>
+    <string name="dict_download">下载在线公开字典</string>
+    <string name="dict_downloading">正在下载字典…</string>
+    <string name="dict_download_ok">字典下载完成</string>
+    <string name="dict_download_fail">字典下载失败:%1$s</string>
+
+    <string name="brute_charset">字符集</string>
+    <string name="brute_digits">数字 0-9</string>
+    <string name="brute_lower">小写 a-z</string>
+    <string name="brute_upper">大写 A-Z</string>
+    <string name="brute_symbols">符号</string>
+    <string name="brute_custom">自定义字符</string>
+    <string name="brute_min">最小长度</string>
+    <string name="brute_max">最大长度</string>
+
+    <string name="threads">线程数:%1$d</string>
+    <string name="start">开始恢复</string>
+    <string name="stop">停止</string>
+
+    <string name="stats_idle">准备就绪</string>
+    <string name="stats_running">已尝试 %1$s | 速度 %2$s/s | 用时 %3$s</string>
+    <string name="stats_current">当前:%1$s</string>
+    <string name="stats_total">总空间约 %1$s</string>
+
+    <string name="found_title">密码已找回</string>
+    <string name="found_msg">密码:%1$s\n\n共尝试 %2$s 次,用时 %3$s</string>
+    <string name="copy">复制密码</string>
+    <string name="copied">已复制到剪贴板</string>
+    <string name="not_found">未找到密码,已尝试 %1$s 次。请换字典或扩大暴力破解范围。</string>
+
+    <string name="legal_title">合法使用声明</string>
+    <string name="legal_msg">本工具仅用于恢复您本人拥有、或已获得明确合法授权的压缩包密码。\n\n未经授权破解他人文件可能违反法律,使用者需自行承担全部责任。</string>
+    <string name="legal_agree">我已知晓并同意</string>
+
+    <string name="by_author">by ChenjunMC &amp; WorkBuddy</string>
+</resources>
