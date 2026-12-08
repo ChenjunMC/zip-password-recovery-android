@@ -18,10 +18,15 @@ object ZipInspector {
         val files = entries.filter { !it.isDirectory }
         if (files.isEmpty()) throw ZipFormatException("压缩包内没有文件")
 
-        val usable = files.filter { it.isEncrypted && it.cipherLen > 0 && it.uncompressedSize > 0 }
-        if (usable.isEmpty()) {
+        val encrypted = files.filter { it.isEncrypted }
+        if (encrypted.isEmpty()) {
             val first = files.first()
             return ZipTarget(file, first.name, EncryptionKind.NONE, first.uncompressedSize, first)
+        }
+        // 空的加密条目没有可校验的数据,任何密码都会被误判为正确,必须排除
+        val usable = encrypted.filter { it.cipherLen > 0 && it.uncompressedSize > 0 }
+        if (usable.isEmpty()) {
+            throw ZipFormatException("压缩包内的加密条目都是空文件,无法校验密码")
         }
 
         val best = usable.minWithOrNull(

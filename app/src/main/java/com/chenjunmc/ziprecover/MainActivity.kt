@@ -285,10 +285,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun stopCrack() {
+        val job = crackJob
+        if (job == null) {
+            // 任务刚好在点按前一瞬结束,按钮已经复位,这里再兜一次
+            setRunning(false)
+            binding.tvStats.text = getString(R.string.stats_idle)
+            return
+        }
         // 立刻给反馈,真正的收尾在协程的 finally 里
         binding.btnStart.isEnabled = false
         binding.tvStats.text = getString(R.string.stats_stopping)
-        crackJob?.cancel()
+        job.cancel()
     }
 
     private fun setRunning(running: Boolean) {

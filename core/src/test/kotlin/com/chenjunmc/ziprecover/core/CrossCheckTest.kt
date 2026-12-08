@@ -5,6 +5,7 @@ import java.io.File
 import java.io.InputStream
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -80,6 +81,14 @@ class CrossCheckTest {
             // 说明预筛根本没在工作(比如校验字节取错),测试同样应该失败。
             assertTrue(fastHits > 0, "预筛从未命中,校验字节可能取错")
         }
+    }
+
+    /** 空的加密条目没有可校验的数据,必须明确拒绝而不是随便报个密码。 */
+    @Test
+    fun emptyEncryptedEntryIsRejected() {
+        val f = File(samples, "sample_empty.zip")
+        if (!f.exists()) return
+        assertFailsWith<ZipFormatException> { ZipInspector.inspect(f) }
     }
 
     /** 全量字典扫描:除了正确密码外不允许出现第二个"通过完整校验"的候选。 */

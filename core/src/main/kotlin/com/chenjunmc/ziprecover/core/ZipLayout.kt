@@ -168,7 +168,6 @@ object ZipLayoutReader {
                         else -> EncryptionKind.AES_256
                     }
                     (flags and 0x0001) == 0 -> EncryptionKind.NONE
-                    method == 99 -> EncryptionKind.AES_256
                     else -> EncryptionKind.ZIP_CRYPTO
                 }
 

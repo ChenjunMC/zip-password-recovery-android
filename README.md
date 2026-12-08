@@ -46,7 +46,7 @@ AES 受 1000 轮 PBKDF2 限制，提速空间天然有限；ZipCrypto 快一个�
 ## 下载安装
 
 直接到 [Releases](https://github.com/ChenjunMC/zip-password-recovery-android/releases/latest) 下载
-`zip-password-recovery-android-v1.1.0.apk`（约 5.5 MB），传到手机上安装即可（需允许「安装未知来源应用」）。
+`zip-password-recovery-android-v1.1.1.apk`（约 5.5 MB），传到手机上安装即可（需允许「安装未知来源应用」）。
 
 也可以从 [Actions](https://github.com/ChenjunMC/zip-password-recovery-android/actions/workflows/android.yml)
 的最新构建里，在页面底部 **Artifacts** 下载 `zip-recover-apk`。
@@ -75,8 +75,9 @@ python core/src/test/samples/make_samples.py   # 生成已知密码的测试样�
 ./gradlew :core:test
 ```
 
-共 16 个用例：11 个引擎用例覆盖三种加密下的字典命中、暴力破解命中、未命中收敛与候选分发完整性；
-5 个交叉验证用例拿自实现的 CRC/HMAC 结论与 zip4j 逐条比对，并检查 1/256 预筛误判能否被完整校验兜住。
+共 17 个用例：11 个引擎用例覆盖三种加密下的字典命中、暴力破解命中、未命中收敛与候选分发完整性；
+6 个交叉验证用例拿自实现的 CRC/HMAC 结论与 zip4j 逐条比对，并检查 1/256 预筛误判能否被完整校验兜住，
+以及空加密条目会被明确拒绝。
 
 ## 技术说明
 

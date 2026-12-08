@@ -35,6 +35,22 @@ def make_zipcrypto(name: str, password: str) -> None:
     print("made", path, "pwd=", password)
 
 
+def make_zipcrypto_empty(name: str, password: str) -> None:
+    """空文件的 ZipCrypto 样本:加密条目无数据可校验,引擎应拒绝而不是误报。"""
+    path = os.path.abspath(os.path.join(OUT, name))
+    with tempfile.TemporaryDirectory() as tmp:
+        payload = os.path.join(tmp, "empty.txt")
+        with open(payload, "w", encoding="utf-8"):
+            pass
+        if os.path.exists(path):
+            os.remove(path)
+        subprocess.run(
+            ["zip", "-P", password, "-j", path, payload],
+            check=True, capture_output=True,
+        )
+    print("made", path)
+
+
 def make_aes(name: str, password: str, strength: int) -> None:
     path = os.path.abspath(os.path.join(OUT, name))
     with pyzipper.AESZipFile(path, "w", compression=pyzipper.ZIP_DEFLATED,
@@ -47,5 +63,6 @@ def make_aes(name: str, password: str, strength: int) -> None:
 
 if __name__ == "__main__":
     make_zipcrypto("sample_zipcrypto.zip", "abc123")
+    make_zipcrypto_empty("sample_empty.zip", "abc123")
     make_aes("sample_aes128.zip", "hello1", 128)
     make_aes("sample_aes256.zip", "xk9m2", 256)
