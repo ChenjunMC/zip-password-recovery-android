@@ -13,12 +13,14 @@ enum class EncryptionKind(val displayName: String) {
     UNKNOWN("未知加密"),
 }
 
-/** 待破解的目标:取压缩包内体积最小的加密条目,验证最快。 */
+/** 待破解的目标:取压缩包内验证代价最小的加密条目。 */
 data class ZipTarget(
     val file: File,
     val entryName: String,
     val encryption: EncryptionKind,
     val uncompressedSize: Long,
+    /** 已解析好的条目结构,引擎据此直接定位密文,不再重复解析 ZIP */
+    val layout: ZipEntryLayout? = null,
 )
 
 /** 暴力破解参数。 */

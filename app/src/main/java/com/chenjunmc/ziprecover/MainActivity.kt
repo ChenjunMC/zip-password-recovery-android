@@ -94,10 +94,12 @@ class MainActivity : AppCompatActivity() {
             binding.panelBrute.visibility = if (dict) View.GONE else View.VISIBLE
         }
 
-        // 线程数:默认 CPU 核数,范围 1-32
-        val cores = Runtime.getRuntime().availableProcessors().coerceIn(1, 32)
-        binding.sliderThreads.value = cores.toFloat()
-        binding.tvThreads.text = getString(R.string.threads, cores)
+        // 手机的大核通常只有 2-4 个,线程开多了只会互相抢核、发热降频,
+        // 实测 4 线程已能跑满;再多反而更慢。
+        val cores = Runtime.getRuntime().availableProcessors().coerceIn(1, ZipCracker.MAX_WORKERS)
+        val recommended = minOf(cores, 4)
+        binding.sliderThreads.value = recommended.toFloat()
+        binding.tvThreads.text = getString(R.string.threads, recommended)
         binding.sliderThreads.addOnChangeListener { _, value, _ ->
             binding.tvThreads.text = getString(R.string.threads, value.toInt())
         }
@@ -261,31 +263,42 @@ class MainActivity : AppCompatActivity() {
         )
 
         setRunning(true)
-        binding.progress.isIndeterminate = brute == null
+        binding.tvStats.text = getString(R.string.stats_preparing)
+        binding.tvCurrent.text = ""
+        binding.progress.isIndeterminate = true
         if (brute != null) {
             binding.progress.max = PROGRESS_MAX
             binding.progress.progress = 0
         }
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // 挂前台服务:切到别的 App 也继续跑,不会被系统回收
+        CrackKeepAliveService.start(this, getString(R.string.notif_running))
 
         crackJob = lifecycleScope.launch {
-            ZipCracker(config).crack { event -> render(event) }
-            setRunning(false)
+            try {
+                ZipCracker(config).crack { event -> render(event) }
+            } finally {
+                setRunning(false)
+                CrackKeepAliveService.stop(this@MainActivity)
+            }
         }
     }
 
     private fun stopCrack() {
+        // 立刻给反馈,真正的收尾在协程的 finally 里
+        binding.btnStart.isEnabled = false
+        binding.tvStats.text = getString(R.string.stats_stopping)
         crackJob?.cancel()
-        crackJob = null
-        setRunning(false)
-        binding.tvStats.text = getString(R.string.stats_idle)
     }
 
     private fun setRunning(running: Boolean) {
         binding.btnStart.text = getString(if (running) R.string.stop else R.string.start)
+        binding.btnStart.isEnabled = true
         binding.btnPickZip.isEnabled = !running
+        binding.rgMode.isEnabled = !running
         if (!running) {
             crackJob = null
+            binding.progress.isIndeterminate = false
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
     }
@@ -299,7 +312,11 @@ class MainActivity : AppCompatActivity() {
                     formatCount(event.speedPerSec.toLong()),
                     formatElapsed(event.elapsedMs),
                 ) + (event.total?.let { "  |  " + getString(R.string.stats_total, formatCount(it)) } ?: "")
-                binding.tvCurrent.text = getString(R.string.stats_current, event.current)
+                binding.tvCurrent.text = if (event.current.isEmpty()) {
+                    ""
+                } else {
+                    getString(R.string.stats_current, event.current)
+                }
                 event.total?.let { total ->
                     if (total > 0) {
                         binding.progress.isIndeterminate = false
@@ -367,6 +384,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         crackJob?.cancel()
+        CrackKeepAliveService.stop(this)
         super.onDestroy()
     }
 

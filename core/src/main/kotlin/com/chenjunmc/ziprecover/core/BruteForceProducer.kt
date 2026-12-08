@@ -34,6 +34,10 @@ class BruteForceProducer(
 
     val total: Long get() = cumulative[maxLength + 1]
 
+    /** 指定长度的候选数量;长度不在 [minLength, maxLength] 内返回 0。 */
+    fun countOf(len: Int): Long =
+        if (len in minLength..maxLength) countByLength[len] else 0L
+
     /** 把全局下标映射为密码。index 必须在 [0, total) 内。 */
     fun passwordAt(index: Long): String {
         var i = index

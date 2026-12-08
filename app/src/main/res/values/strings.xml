@@ -28,6 +28,8 @@
     <string name="stop">停止</string>
 
     <string name="stats_idle">准备就绪</string>
+    <string name="stats_preparing">正在解析压缩包…</string>
+    <string name="stats_stopping">正在停止…</string>
     <string name="stats_running">已尝试 %1$s | 速度 %2$s/s | 用时 %3$s</string>
     <string name="stats_current">当前:%1$s</string>
     <string name="stats_total">总空间约 %1$s</string>
@@ -41,6 +43,9 @@
     <string name="legal_title">合法使用声明</string>
     <string name="legal_msg">本工具仅用于恢复您本人拥有、或已获得明确合法授权的压缩包密码。\n\n未经授权破解他人文件可能违反法律,使用者需自行承担全部责任。</string>
     <string name="legal_agree">我已知晓并同意</string>
+
+    <string name="notif_channel">破解进度</string>
+    <string name="notif_running">正在恢复密码,切到后台也会继续</string>
 
     <string name="by_author">by ChenjunMC &amp; WorkBuddy</string>
 </resources>
