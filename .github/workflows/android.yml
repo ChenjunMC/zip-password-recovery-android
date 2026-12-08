@@ -22,8 +22,13 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Install SDK components
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
       - name: Generate test samples
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq zip
           pip install pyzipper
           python core/src/test/samples/make_samples.py
 
