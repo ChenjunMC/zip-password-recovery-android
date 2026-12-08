@@ -70,6 +70,17 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk \
              "out/zip-password-recovery-android-${GITHUB_REF_NAME//\//-}.apk"
 
+      - name: Verify APK
+        run: |
+          APK="$(ls out/*.apk | head -1)"
+          AAPT="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | head -1)"
+          echo "== APK 信息 =="
+          ls -lh "$APK"
+          "$AAPT" dump badging "$APK" | head -5
+          echo "== 签名校验 =="
+          APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | head -1)"
+          "$APKSIGNER" verify --print-certs "$APK" | head -3
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
